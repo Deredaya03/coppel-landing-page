@@ -1,0 +1,22 @@
+---
+interface Props {
+  Class?: string;
+  ClassImg?: string;
+  imgBg: string;
+  imgFt: string;
+  link: string;
+}
+const { Class, ClassImg, imgBg, imgFt, link } = Astro.props;
+---
+
+<a
+  href={link}
+  class={`grid w-auto h-full ${Class} rounded-2xl overflow-hidden bg-center bg-no-repeat group`}
+  style={`background-image: url('${imgBg}');`}
+>
+  <img 
+    src={imgFt} 
+    alt="" 
+    class={`object-contain duration-500 group-hover:scale-110 transition-all ${ClassImg}`}
+  >
+</a>

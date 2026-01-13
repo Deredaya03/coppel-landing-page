@@ -1,0 +1,123 @@
+---
+import { Icons, type IconNames } from "./Icons/index";
+
+interface DataBtn {
+  href?: string;
+  icon?: IconNames; 
+  title?: string;
+  styleIcon?:string;
+}
+
+interface Props {
+  menuData: DataBtn[];
+}
+
+const { menuData } = Astro.props as Props;
+---
+
+<div class="relative group max-w-full">
+  <section 
+    id="slider-container"
+    class="flex overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide py-4 gap-3"
+  >
+    {
+      menuData.map((data) => {
+        const IconDep = data.icon ? Icons[data.icon] : null;
+
+        return (
+          <div class="flex-none w-28 snap-start flex flex-col items-center gap-2">
+            <a href={data.href} class="w-28 h-auto rounded-full grid gap-2 group/icon">
+              <aside class="w-28 h-28 rounded-full border-3 border-[#c9c9c9] grid place-content-center transition-colors bg-white group-hover/icon:border-[#999999] duration-200">
+                {IconDep && (
+                  <IconDep 
+                    class="w-12 h-12 group-hover/icon:w-16 group-hover/icon:h-16 transition-all duration-200"
+                  />
+                )}
+              </aside>
+              
+              <p class="text-center">
+                {data.title && (
+                  <span class="text-[10px] md:text-xs group-hover/icon:text-sm transition-all duration-200 font-bold uppercase leading-tight text-[#081754]">
+                    {data.title}
+                  </span>
+                )}
+              </p>
+              </a>
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <button 
+    id="prev-btn" 
+    class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full cursor-pointer hover:bg-gray-100 z-10 transition-opacity duration-300 opacity-0 pointer-events-none"
+    aria-label="Anterior"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  
+  <button 
+    id="next-btn" 
+    class="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full cursor-pointer hover:bg-gray-100 z-10 transition-opacity duration-300"
+    aria-label="Siguiente"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<script>
+  const initSlider = () => {
+    const container = document.getElementById('slider-container') as HTMLElement;
+    const prevBtn = document.getElementById('prev-btn') as HTMLButtonElement;
+    const nextBtn = document.getElementById('next-btn') as HTMLButtonElement;
+
+    if (!container || !prevBtn || !nextBtn) return;
+
+    const updateArrows = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = container;
+      
+      // Ocultar "Anterior" si estamos al inicio (con un margen de 5px)
+      if (scrollLeft <= 5) {
+        prevBtn.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        prevBtn.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      // Ocultar "Siguiente" si llegamos al final
+      // scrollWidth - scrollLeft es el ancho visible restante
+      if (scrollLeft + clientWidth >= scrollWidth - 5) {
+        nextBtn.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        nextBtn.classList.remove('opacity-0', 'pointer-events-none');
+      }
+    };
+
+    const scrollAmount = 1360; // Ajuste manual del paso del scroll
+
+    nextBtn.addEventListener('click', () => {
+      container.scrollLeft += scrollAmount;
+    });
+
+    prevBtn.addEventListener('click', () => {
+      container.scrollLeft -= scrollAmount;
+    });
+
+    // Escuchar el evento de scroll para actualizar flechas
+    container.addEventListener('scroll', updateArrows);
+    
+    // Ejecutar una vez al inicio por si el contenido es corto y no necesita scroll
+    updateArrows();
+
+    // Re-chequear si la ventana cambia de tamaño
+    window.addEventListener('resize', updateArrows);
+  };
+
+  initSlider();
+  document.addEventListener('astro:after-swap', initSlider);
+</script>

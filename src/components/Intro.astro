@@ -1,0 +1,53 @@
+---
+import CarouselContainer from '../components/Intro/CarouselContainer.astro';
+import Slide from '../components/Intro/Slide.astro';
+import Card from '../components/Intro/Card.astro'
+
+const slidesData = [
+  { img: "/Carrousel/image1.png", color: "#2b59c3", link: "#carrousel1" },
+  { img: "/Carrousel/image2.png", color: "#e63946", link: "#carrousel2" },
+  { img: "/Carrousel/image3.png", color: "#ffb703", link: "#carrousel3" },
+  { img: "/Carrousel/image4.png", color: "#2b59c3", link: "#carrousel4" },
+  { img: "/Carrousel/image5.png", color: "#e63946", link: "#carrousel5" },
+  { img: "/Carrousel/image6.png", color: "#ffb703", link: "#carrousel6" },
+];
+
+const cardData = [
+  { 
+    img: "/Card/image1.png", 
+    imgMobile: "/Card/image1sm.png",
+    color: "#2b59c3",
+    link: "#Card1"
+  },
+  { 
+    img: "/Card/image2.png", 
+    imgMobile: "/Card/image2sm.png", 
+    color: "#2b59c3",
+    link: "#Card2"
+  }
+]
+---
+
+<div class="grid md:grid-cols-8 grid-rows-4 grid-cols-3 gap-4 h-125 mb-14">
+  <div class="md:col-span-6 md:row-span-4 col-span-3 row-span-2 h-full">
+    <CarouselContainer>
+      {slidesData.map((data) => (
+        <Slide
+          link={data.link}
+          imageSrc={data.img}
+          bgColor={data.color}
+        />
+      ))}
+    </CarouselContainer>
+  </div>
+  {cardData.map((data) => (
+    <div class="md:col-span-2 md:row-span-2 col-span-3 row-span-1 bg-blue-100 rounded-3xl flex items-center justify-center overflow-hidden z-10">
+      <Card
+        link={data.link}
+        imageSrc={data.img}
+        imageMobile={data.imgMobile}
+        bgColor={data.color}
+      />
+    </div>
+  ))}
+</div>

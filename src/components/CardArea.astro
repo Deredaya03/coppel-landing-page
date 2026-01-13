@@ -1,0 +1,228 @@
+---
+interface DataCardsProducts {
+  title: string;
+  description: string;
+  image: string;
+  price: string;
+  oldPrice?: string;
+  ofert?: boolean;
+  link: string;
+}
+
+interface Props {
+  Title?: string;
+  cardsProducts: DataCardsProducts[];
+}
+
+const { cardsProducts } = Astro.props as Props;
+const { Title } = Astro.props;
+---
+
+<div class="my-10">
+  <span class="text-[#081754] font-bold text-3xl">{Title}</span>
+
+  <div class="slider-container">
+    <button class="nav-btn prev hidden md:flex" id="prevBtn" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  
+    <section class="slider-wrapper" id="slider">
+      {
+        cardsProducts.map((card) => (
+          <a href={card.link} class:list={["card", { "is-ofert": card.ofert }]}>
+            <div class="imgbx" style={`background-image: url(${card.image})`}></div>
+            <div class="content">
+              <div class="price">
+                <div class="price-wrapper">
+                  {card.ofert && card.oldPrice && (
+                    <span class="old-price">{card.oldPrice}</span>
+                  )}
+                  <span class="price-text">{card.price}</span>
+                </div>
+              </div>
+              <div class="text-content">
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+    
+    <button class="nav-btn next hidden md:flex" id="nextBtn" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('slider');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  if (slider && prevBtn && nextBtn) {
+    const getScrollAmount = () => {
+      const firstCard = slider.querySelector('.card') as HTMLElement;
+      if (firstCard) {
+        const style = window.getComputedStyle(slider);
+        const gap = parseInt(style.gap) || 0;
+        // Calculamos (Ancho de 1 card + gap) * 2 para saltar dos unidades
+        return (firstCard.offsetWidth + gap) * 2;
+      }
+      return 600; 
+    };
+
+    nextBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+
+    prevBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+  }
+</script>
+
+<style>
+  .slider-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .slider-wrapper {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 5px 0; 
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .slider-wrapper::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    position: absolute;
+    top: 55%; 
+    transform: translateY(-50%);
+    z-index: 30;
+    background: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    color: #1c42e8;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover { transform: translateY(-50%) scale(1.1); background: #f8f8f8; }
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  /* --- TARJETA --- */
+  .card {
+    flex: 0 0 280px;
+    height: 400px;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    overflow: visible;
+  }
+
+  .card .imgbx {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Curva de unión superior */
+  .card .imgbx::before {
+    content: ''; position: absolute; bottom: 0; left: 60%;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: transparent;
+    box-shadow: -10px 10px 0 0 #f7f7f7;
+  }
+
+  .card .imgbx::after {
+    content: ''; position: absolute; bottom: 75px; left: 0;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: transparent;
+    box-shadow: -10px 10px 0 0 #f7f7f7;
+  }
+
+  .card .content {
+    position: relative;
+    width: 100%; height: 150px;
+    background: #1c42e8; border-radius: 0 15px 15px 15px;
+    padding: 20px 25px; color: white;
+  }
+
+  /* Burbuja del precio */
+  .card .content .price {
+    position: absolute;
+    top: -85px;
+    left: 0;
+    height: 85px;
+    width: 60%;
+    background: #1c42e8;
+    border-top: 10px solid #f7f7f7; /* Fondo del sitio */
+    border-right: 10px solid #f7f7f7;
+    border-radius: 0 30px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Curvas invertidas de la burbuja */
+  .card .content .price::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: -10px -10px 0 0 #f7f7f7;
+  }
+
+  .card .content .price::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: -25px;
+    width: 25px;
+    height: 25px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: -10px 10px 0 0 #1c42e8;
+  }
+
+  .price-wrapper {
+    background: #f0f0f0;
+    padding: 5px 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .price-text { color: #1c42e8; font-weight: 800; font-size: 1.1rem; }
+  .old-price { color: #777; text-decoration: line-through; font-size: 0.8rem; }
+  .text-content h3 { font-size: 1.1rem; font-weight: 700; margin: 0; }
+  .text-content p { font-size: 0.85rem; margin-top: 5px; opacity: 0.9; }
+
+  .card.is-ofert .price-text { color: #e11d48; }
+</style>

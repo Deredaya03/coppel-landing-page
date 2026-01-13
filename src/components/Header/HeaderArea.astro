@@ -1,0 +1,36 @@
+---
+import { Icons, type IconNames } from "./Icons/index";
+
+export interface DataBtn {
+  href?: string;
+  icon?: IconNames; 
+  title?: string;
+  subTitle?: string;
+  bg?: string;
+  styleIcon?:string;
+}
+
+interface Props {
+  menuData: DataBtn[];
+}
+
+const { menuData } = Astro.props;
+---
+
+<section class="flex h-full">
+  {
+    menuData.map((item) => {
+      const IconComponent = item.icon ? Icons[item.icon] : null;
+
+      return (
+        <a href={item.href} class={`px-4 flex flex-col items-center justify-center border-r-2 border-white ${item.bg}`}>
+          <div class="flex gap-2 items-center">
+            {IconComponent && <IconComponent class={item.styleIcon} />}
+            {item.title && <span class="text-sm font-bold uppercase">{item.title}</span>}
+          </div>
+          {item.subTitle && <p class="text-sm leading-tight">{item.subTitle}</p>}
+        </a>
+      );
+    })
+  }
+</section>

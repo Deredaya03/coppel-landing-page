@@ -1,0 +1,52 @@
+{
+  "intro": {
+    "title": "Coppel.com",
+    "elogan": "Coppel Mejora tu vida",
+    "description": "Compra todo lo que necesitas en Coppel.com, lo mejor en muebles, calzado y ropa, con entrega a domicilio a todo México y hasta 2 años de garantía.",
+    "favicon":"/favicon.svg"
+  },
+  "temporadas":{
+    "navideña": {
+      "slide": {
+        "img-1": {
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/bltf73b87906e7bf74a/69419ce191a7ecc41c308c25/s51_slider1_desktop_Navidad.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide1"
+        },
+        "img-2":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blt843206c99d1a764d/69419ce213c899006ee6195b/s51_slider4_desktop_mujer.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide2"
+        },
+        "img-3":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/bltb0f4a891b148326c/69419ce213c8997f71e61957/s51_slider3_desktop_celulares.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide3"
+        },
+        "img-4":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blt37e11ccf7281498f/69419ce27d8e35911c710c0b/s51_slider6_desktop_motos.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide4"
+        },
+        "img-5":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blte5e6320be9b3a43a/69419ce1fdc67ae90680f891/s51_slider2_desktop_LB.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide5"
+        },
+        "img-6":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blt0f704ad987938b5c/69419ce27e86296707fd781f/s51_slider5_desktop_cocinas.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide6"
+        },
+        "img-7":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blte8c2178bcc746289/694090bbe99cb7b701675210/SliderHomeBanner_Coppel_1800x900px.jpg?width=1800&height=900&auto=avif&quality=75&format=pjpg",
+          "url":"/linkSlide7"
+        }
+      },
+      "cards":{
+        "card-1":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blte8f8977d43b35fbd/6941c02cd5587fe6fe532c06/D1_4_2.jpg?width=1070&height=800&auto=avif&quality=75&format=pjpg",
+          "url":"/card1"
+        },
+        "card-2":{
+          "img":"https://imagescontentstack.coppel.com/v3/assets/blt81f564913ca7e893/blt19398e5e934be1e5/693b0be202d26e7ac4e67bf0/D2.jpg?width=1070&height=800&auto=avif&quality=75&format=pjpg",
+          "url":"/card2"
+        }
+      }
+    }
+  }
+}

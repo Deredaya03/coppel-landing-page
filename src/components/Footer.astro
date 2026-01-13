@@ -1,0 +1,53 @@
+---
+import CoppelIconSegurity from './Footer/CoppelSeguro.astro';
+import CyberSourceIcon from './Footer/CyberSource.astro';
+import GMOIcon from './Footer/GMO.astro';
+
+import PlayStoreIcon from './Footer/PlayStore.astro';
+import AppStoreIcon from './Footer/AppStore.astro';
+import AppGalleryIcon from './Footer/AppGallery.astro';
+---
+
+<footer class="w-full">
+  <div class="max-w-350 flex justify-center mx-auto">    
+    <div class="container mx-auto grid grid-cols-4">
+      <div class="text-center col-span-4">
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="HomeBtn cursor-pointer">
+          Ir Arriba ↑
+        </button>
+      </div>
+      <div class="col-span-4 md:flex grid md:justify-between md:items-center place-content-center">
+        <article class="flex gap-3 md:flex-row flex-col items-center justify-center md:justify-start">
+          <p class="text-xl text-[#081754] font-bold">Certificados de compra segura</p>
+          <div class="flex gap-3">
+            <CoppelIconSegurity />
+            <CyberSourceIcon />
+            <GMOIcon />
+          </div>
+        </article>
+        <article class="flex gap-3 md:flex-row flex-col items-center justify-center md:justify-start">
+          <p class="text-xl text-[#081754] font-bold">Descarga nuestra aplicacion</p>
+          <div class="flex gap-3">
+            <PlayStoreIcon />
+            <AppStoreIcon />
+            <AppGalleryIcon />
+          </div>
+        </article>
+        
+      </div>
+      <div class="col-span-4"><!-- Pendiente --></div>
+      <div class="col-span-4 flex md:flex-row md:justify-between flex-col justify-center items-center">
+        <a>Mapa del sitio</a>
+        <a>Aviso de privacidad</a>
+        <a>Terminos y condiciones</a>
+        <a>Seguridad en Coppel.com</a>
+        <a>Aviso de no discriminacion</a>
+      </div>
+      <div class="text-center col-span-4">
+        <p>
+          &copy; {new Date().getFullYear()} Coppel. Todos los derechos reservados. - Esta no es la web oficial, desarrollada por @Deredaya para fines educativos
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

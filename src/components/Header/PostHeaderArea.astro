@@ -1,0 +1,34 @@
+---
+import { Icons, type IconNames } from './Icons/index.ts';
+
+export interface DataPost {
+  href?:string;
+  icon1?:IconNames;
+  icon2?:IconNames;
+  text?:string;
+  class?:string;
+}
+
+interface Props {
+  menuPost: DataPost[];
+}
+
+const { menuPost } = Astro.props as Props
+---
+
+<article class="flex gap-6">
+  {
+    menuPost.map((item) => {
+      const IconComponent = item.icon1 ? Icons[item.icon1] : null;
+      const IconComplement = item.icon2 ? Icons[item.icon2] : null;
+      
+      return (
+        <a href={item.href} class="flex gap-2 items-center">
+          {IconComponent && <IconComponent class="w-4 h-4" />}
+          {item.text && <span class={`text-sm text-[#1c42e8] ${item.class}`} >{item.text}</span>}
+          {IconComplement && <IconComplement class="w-4 h-4" />}
+        </a>
+      );
+    })
+  }
+</article>

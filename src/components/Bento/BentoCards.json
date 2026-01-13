@@ -1,0 +1,22 @@
+[
+  {
+    "title":"Card1",
+    "img":"/Bento/Card1.webp",
+    "link":"#Card1"
+  },
+  {
+    "title":"Card2",
+    "img":"/Bento/Card2.webp",
+    "link":"#Card2"
+  },
+  {
+    "title":"Card3",
+    "img":"/Bento/Card3.webp",
+    "link":"#Card3"
+  },
+  {
+    "title":"Card4",
+    "img":"/Bento/Card4.webp",
+    "link":"#Card4"
+  }
+]

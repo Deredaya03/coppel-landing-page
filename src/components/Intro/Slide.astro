@@ -1,0 +1,14 @@
+---
+const { imageSrc, bgColor = "#2b59c3", link} = Astro.props;
+---
+<section 
+  style={`background-color: ${bgColor};`} 
+  class="relative w-full h-full flex items-center text-white overflow-hidden group"
+>
+  <div class="inset-0 w-full h-full">
+    <a href={link}>
+      <img src={imageSrc} alt="Promoción" class="w-full h-full object-container object-center" 
+      />
+    </a>
+  </div>
+</section>

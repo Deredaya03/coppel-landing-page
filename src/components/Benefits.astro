@@ -1,0 +1,29 @@
+---
+import CompraFacil from "./Benefits/CompraFacil.astro";
+import EnvioSeguro from "./Benefits/EnvioSeguro.astro";
+import Garantia from "./Benefits/Garantia.astro";
+import Exclusivos from "./Benefits/Exclusivos.astro";
+---
+<section class="flex flex-col w-full items-center my-8">
+  <a href="#inf/Beneficios-Coppel" class="flex bg-[#f0d224] text-[#1c42e8] px-10 py-3 text-center md:text-start items-center justify-center rounded-full text-2xl font-bold z-2">Beneficios de comprar en Coppel.com 
+    <svg class="hidden md:block" xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24"><path fill="#1c42e8" fill-rule="evenodd" d="M9.183 5.228a.85.85 0 0 1 1.157 0l6.236 5.929c.116.11.209.242.272.386a1.14 1.14 0 0 1-.272 1.3l-6.236 5.93a.85.85 0 0 1-1.157 0 .75.75 0 0 1 0-1.1L15.149 12 9.183 6.328a.75.75 0 0 1 0-1.1" clip-rule="evenodd"/></svg>
+  </a>
+  <article class="flex flex-col md:flex-row items-start md:items-center w-full justify-start md:justify-between py-6 px-4 border-2 border-black rounded-lg -mt-4 bg-white">
+    <a href="#inf/EnvioSeguro" class="flex gap-2 items-center pl-4 md:pl-0">
+      <EnvioSeguro />
+      <p>Envio seguro</p>
+    </a>
+    <a href="#inf/Garantia" class="flex gap-2 items-center pl-4 md:pl-0">
+      <Garantia />
+      <p>Hasta 2 años de Garantia</p>
+    </a>
+    <a href="#inf/Exclusivos" class="flex gap-2 items-center pl-4 md:pl-0">
+      <Exclusivos />
+      <p>Productos exclusivos</p>
+    </a>
+    <a href="#inf/CompraFacil" class="flex gap-2 items-center pl-4 md:pl-0">
+      <CompraFacil />
+      <p>Compra fácil y segura</p>
+    </a>
+  </article>
+</section>

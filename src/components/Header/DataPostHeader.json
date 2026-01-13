@@ -1,0 +1,53 @@
+{
+  "part1": [
+    {
+      "href": "#Departament",
+      "icon1": "DepartamentIcon",
+      "icon2": "ArrowDown",
+      "text": "Departamentos",
+      "class": "font-bold text-[#081754]"
+    },
+    {
+      "href": "#Ofert",
+      "icon1": "TagIcon",
+      "icon2": "ArrowDown",
+      "text": "Ofertas"
+    },
+    {
+      "href": "#Service",
+      "icon1": "ServiceIcon",
+      "icon2": "ArrowDown",
+      "text": "Servicios"
+    },
+    {
+      "href": "#Credit",
+      "icon1": "CardCreditIcon",
+      "icon2": "ArrowDown",
+      "text": "Credito Coppel"
+    }
+  ],
+  "part2": [
+    {
+      "href": "#Stores",
+      "icon1": "StoresIcon",
+      "icon2": "ArrowDown",
+      "text": "Tiendas"
+    },
+    {
+      "href": "#OrderAndReturn",
+      "icon1": "OrdRetIcon",
+      "icon2": "ArrowDown",
+      "text": "Pedidos y Devoluciones"
+    },
+    {
+      "href": "#Quest",
+      "icon1": "QuestIcon",
+      "text": "Preguntas frecuentes"
+    },
+    {
+      "href": "#Sell",
+      "icon1": "SellIcon",
+      "text": "Vende en Coppel"
+    }
+  ]
+}

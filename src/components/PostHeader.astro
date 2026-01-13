@@ -1,0 +1,14 @@
+---
+import PostHeaderArea from "./Header/PostHeaderArea.astro"
+import DataRaw from './Header/DataPostHeader.json'
+import type { DataPost } from './Header/PostHeaderArea.astro';
+const Data = DataRaw as {part1: DataPost[], part2: DataPost[]};
+---
+<section class="relative w-full flex justify-between py-2 px-8 pt-24">
+  <div class="md:flex gap-8 hidden">
+    <PostHeaderArea menuPost={Data.part1}/>
+  </div>
+  <div class="md:flex gap-8 hidden">
+    <PostHeaderArea menuPost={Data.part2} />
+  </div>
+</section>

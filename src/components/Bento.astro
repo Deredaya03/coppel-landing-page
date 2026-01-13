@@ -1,0 +1,22 @@
+---
+interface DataBento{
+  title: string;
+  img: string;
+  link: string;
+}
+
+interface Props {
+  bentoItems: DataBento[];
+}
+
+const { bentoItems } = Astro.props;
+---
+<section>
+  <div class="bento-container grid grid-cols-2 md:grid-cols-4 gap-4">
+    {bentoItems.map((item) => (
+      <a href={item.link} class="bento-item relative overflow-hidden aspect-square flex flex-col items-center bg-white rounded-lg shadow-md group p-2.2">
+        <img src={item.img} alt={item.title} class="w-full h-full scale-105 group-hover:scale-110 transition-transform duration-300"/>
+      </a>
+    ))}
+  </div>
+</section>

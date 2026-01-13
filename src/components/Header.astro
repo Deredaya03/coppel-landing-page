@@ -1,0 +1,23 @@
+---
+import Search from '../components/Header/Search.astro'
+import MenuIcon from './Header/Icons/Menu.astro'
+import HeaderArea from './Header/HeaderArea.astro'
+import DataRaw from './Header/DataHeader.json' 
+import type { DataBtn } from './Header/HeaderArea.astro' 
+const Data = DataRaw as DataBtn[];
+---
+
+<header class="fixed h-21.25 grid grid-cols-2 w-full justify-between pl-6 *:gap-6 bg-[#1c42e8] z-50" id="header-nav">
+  <div class="grid-1 flex py-4 items-center">
+    <a href="/" class="w-44 relative grid place-content-center">
+      <img src="/Logo.webp" alt="" class="w-44 object-container">
+    </a>
+    <Search Class="hidden"/>
+  </div>
+  <div class="grid-1 flex items-center justify-end gap-4 pr-10 md:hidden">
+    <MenuIcon class="w-8 h-8 cursor-pointer text-white" />
+  </div>
+  <div class="grid-1 md:flex justify-end hidden">
+    <HeaderArea menuData={Data}/>
+  </div>
+</header>

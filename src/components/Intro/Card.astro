@@ -1,0 +1,10 @@
+---
+const { imageSrc, imageMobile, bgColor, link } = Astro.props;
+---
+
+<div class="card-container w-full h-full" style={`background-color: ${bgColor};`}>
+  <a href={link}>
+    <img src={imageMobile} class="block md:hidden w-full h-full" />
+    <img src={imageSrc} class="hidden md:block w-full h-full" />
+  </a>
+</div>

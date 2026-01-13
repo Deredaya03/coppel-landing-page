@@ -1,0 +1,35 @@
+[
+  {
+    "href":"#tel:+52 559 500 0001",
+    "icon":"TelIcon",
+    "title":"Compra ahora",
+    "subTitle":"+52 559 500 0001",
+    "bg":"text-white",
+    "styleIcon":"w-5 h-5"
+  },
+  {
+    "href":"#City",
+    "icon":"LocIcon",
+    "title":"Elige tu",
+    "subTitle":"Ciudad de entrega",
+    "bg":"text-white",
+    "styleIcon":"w-5 h-5"
+  },
+  {
+    "href":"#Login",
+    "icon":"LogIcon",
+    "title":"Iniciar sesion",
+    "bg":"bg-[#05297a] text-white"
+  },
+  {
+    "href":"#Register",
+    "title":"Crear cuenta",
+    "bg":"bg-[#05297a] text-white"
+  },
+  {
+    "href":"#Carrito",
+    "icon":"CarIcon",
+    "bg":"bg-[#f0d224]",
+    "styleIcon":"w-9 h-9 text-black"
+  }
+]

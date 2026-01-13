@@ -1,0 +1,151 @@
+---
+interface CarruselItem {
+  name: string;
+  src: string;
+}
+
+const carruselData: CarruselItem[] = [
+  { name: "MIKE", src: "/Patrocinio/NIKE_logo.webp" },
+  { name: "ADIDAS", src: "/Patrocinio/ADIDAS_logo.webp" },
+  { name: "PUMA", src: "/Patrocinio/PUMA_logo.webp" },
+  { name: "APPLE", src: "/Patrocinio/APPLE_logo.webp" },
+  { name: "TIMBERLAND", src: "/Patrocinio/TIMBERLAND_logo.webp" },
+  { name: "SAMSUNG", src: "/Patrocinio/SAMSUNG_logo.webp" },
+  { name: "VENTO", src: "/Patrocinio/VENTO_logo.webp" },
+  { name: "LG", src: "/Patrocinio/LG_logo.webp" },
+];
+
+const firstLetterUppercase = (str: string): string => {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+};
+
+const doubledData = [...carruselData, ...carruselData];
+---
+
+<span class="text-[#081754] font-bold text-3xl">Encuentra nuestras mejores marcas</span>
+<div class="slider">
+  <div class="slide__track">
+    {
+      doubledData.map((item) => (
+        <div class="slide">
+          <div class="tag">{firstLetterUppercase(item.name)}</div>
+          <img src={item.src} alt={item.name} loading="lazy" />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  :root {
+    --animation-duration: 25s;
+    --slide-width: 6rem;
+    --slide-gap: 2rem;
+    /* Usamos el length original (7) para el cálculo del desplazamiento */
+    --items-count: 8;
+  }
+
+  .slider {
+    width: 90%;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+  }
+
+  .slider::before, .slider::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .slider::before {
+    left: 0;
+    top: 0;
+    background: linear-gradient(to right, #f6f4eb 0%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .slider::after {
+    right: 0;
+    top: 0;
+    transform: rotateZ(180deg);
+    background: linear-gradient(to right, #f6f4eb 0%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .slide__track {
+    display: flex;
+    gap: var(--slide-gap);
+    padding: 3rem 0;
+    width: max-content; 
+    animation: scroll var(--animation-duration) linear infinite;
+  }
+
+  .slide__track:hover {
+    animation-play-state: paused;
+  }
+
+  .slide {
+    width: var(--slide-width);
+    height: 6rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+  }
+
+  .slide:hover {
+    background: #ffffff;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+
+  .slide img {
+    object-fit: contain;
+    width: 100%;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+    height: auto;
+  }
+
+  .slide:hover img {
+    filter: grayscale(0%); /* Color al hacer hover */
+  }
+
+  .slide .tag {
+    position: absolute;
+    background: #222831;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    z-index: 2;
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    font-size: 12px;
+    font-family: sans-serif;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .slide:hover .tag {
+    transform: translateY(-120%);
+    opacity: 1;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { 
+      transform: translateX(calc(-1 * (var(--slide-width) + var(--slide-gap)) * var(--items-count))); 
+    }
+  }
+</style>

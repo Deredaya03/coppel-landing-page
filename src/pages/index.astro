@@ -1,11 +1,39 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
+import Departament from '../components/Departaments.astro'
+import CreditArea from '../components/CreditArea.astro';
+import OfertDay from '../components/OfertDay.astro';
+import CardArea from '../components/CardArea.astro';
+import CarrouselInfinite from '../components/CarrouselInfinite.astro';
+import Benefits from '../components/Benefits.astro';
+import Bento from '../components/Bento.astro'
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import DataCard from "../components/CardProducts/DataProducts.json";
+import DataBento from "../components/Bento/BentoCards.json";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Coppel.com - Coppel Mejora tu vida">
+  <div class="w-full h-full fixed bg-transparent z-100 Ofert">
+    <OfertDay />
+  </div>
+  <Intro />
+  <Departament />
+  <a href="#Banner" class="block w-full overflow-hidden">
+    <img src="/Banner.avif" class="Banner w-full my-10 hover:scale-105 object-contain transition-all duration-500 ease-in-out">
+  </a>
+  <CreditArea />
+  <CardArea cardsProducts={DataCard} Title="Te puede interesar" />
+  <CarrouselInfinite />
+  <CardArea cardsProducts={DataCard} Title="Ofertas del día" />
+  <Benefits />
+  <Bento bentoItems={DataBento}/>
+  <CardArea cardsProducts={DataCard} Title="Elije tu favorito" />
+  <CardArea cardsProducts={DataCard} Title="Los mas buscados" />
 </Layout>
+
+<style>
+  .Ofert {
+    top: 95%;
+  }
+</style>

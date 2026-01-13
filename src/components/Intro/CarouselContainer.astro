@@ -1,0 +1,101 @@
+<div class="carousel-wrapper w-full h-full relative group overflow-hidden rounded-3xl shadow-2xl">
+  <div class="swiper-container h-full overflow-hidden">
+    <div class="flex h-full transition-transform duration-500 ease-out flex-nowrap" data-track>
+      <slot />
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20" data-pagination></div>
+
+  <style>
+    [data-track] > :global(*) {
+      flex: 0 0 100%;
+    }
+
+    .dot.active {
+      background-color: white;
+      width: 1.5rem;
+    }
+  </style>
+
+  <button class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/40 p-3 rounded-full backdrop-blur-md opacity-100 z-20 cursor-pointer" data-prev>
+    <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-white fill-none"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/40 p-3 rounded-full backdrop-blur-md opacity-100 z-20 cursor-pointer" data-next>
+    <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-white fill-none"><path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<script>
+  function initCarousel() {
+    const wrappers = document.querySelectorAll('.carousel-wrapper');
+    
+    wrappers.forEach(wrapper => {
+      const track = wrapper.querySelector('[data-track]') as HTMLElement;
+      const next = wrapper.querySelector('[data-next]');
+      const prev = wrapper.querySelector('[data-prev]');
+      const pagination = wrapper.querySelector('[data-pagination]');
+      const slides = Array.from(track?.children || []);
+      
+      let index = 0;
+      let interval: any; 
+
+      const update = () => {
+        if (track) track.style.transform = `translateX(-${index * 100}%)`;
+        const dots = pagination?.querySelectorAll('.dot');
+        dots?.forEach((dot, i) => {
+          if (i === index) {
+            dot.classList.add('active');
+            dot.classList.add('bg-white', 'w-6');
+          } else {
+            dot.classList.remove('active');
+            dot.classList.remove('bg-white', 'w-6');
+          }
+        });
+      };
+
+      if (pagination && pagination.children.length === 0) {
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.className = `dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300 cursor-pointer`;
+          dot.addEventListener('click', () => {
+            index = i;
+            update();
+            resetAutoPlay();
+          });
+          pagination.appendChild(dot);
+        });
+      }
+
+      const nextSlide = () => {
+        index = (index + 1) % (slides.length || 1);
+        update();
+      };
+
+      const startAutoPlay = () => {
+        interval = window.setInterval(nextSlide, 5000);
+      };
+
+      const resetAutoPlay = () => {
+        window.clearInterval(interval);
+        startAutoPlay();
+      };
+
+      next?.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
+      prev?.addEventListener('click', () => { 
+        index = (index - 1 + (slides.length || 1)) % (slides.length || 1);
+        update();
+        resetAutoPlay(); 
+      });
+
+      update();
+      startAutoPlay();
+
+      wrapper.addEventListener('mouseenter', () => window.clearInterval(interval));
+      wrapper.addEventListener('mouseleave', startAutoPlay);
+    });
+  }
+
+  initCarousel();
+  document.addEventListener('astro:after-swap', initCarousel);
+</script>

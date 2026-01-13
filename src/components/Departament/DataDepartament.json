@@ -1,0 +1,127 @@
+[
+  {
+    "href":"#Ofertas",
+    "icon":"ofertas",
+    "title": "Ofertas"
+  },
+  {
+    "href":"#Zapatos",
+    "icon":"shoes",
+    "title": "Zapatos"
+  },
+  {
+    "href":"#Hogar",
+    "icon":"home",
+    "title": "Muebles"
+  },
+  {
+    "href":"#Mujeres",
+    "icon":"women",
+    "title": "Mujeres"
+  },
+  {
+    "href":"#Hombres",
+    "icon":"men",
+    "title": "Hombres"
+  },
+  {
+    "href":"#Jugetiverso",
+    "icon":"toys",
+    "title": "Jugetiverso"
+  },
+  {
+    "href":"#Celulares",
+    "icon":"phone",
+    "title": "Celulares"
+  },
+  {
+    "href":"#Motos",
+    "icon":"motorcycle",
+    "title": "Motos"
+  },
+  {
+    "href":"#Linea Blanca",
+    "icon":"goods",
+    "title": "Linea Blanca"
+  },
+  {
+    "href":"#Belleza",
+    "icon":"beauty",
+    "title": "Belleza"
+  },
+  {
+    "href":"#Relojes",
+    "icon":"watches",
+    "title": "Relojes"
+  },
+  {
+    "href":"#Electronica",
+    "icon":"electronics",
+    "title": "Electronica"
+  },
+  {
+    "href":"#Niños",
+    "icon":"kids",
+    "title": "Niños"
+  },
+  {
+    "href":"#Bebes",
+    "icon":"babys",
+    "title": "Bebes"
+  },
+  {
+    "href":"#Consolas",
+    "icon":"consoles",
+    "title": "Consolas"
+  },
+  {
+    "href":"#Mochilas",
+    "icon":"bags",
+    "title": "Mochilas"
+  },
+  {
+    "href":"#Automotriz",
+    "icon":"car",
+    "title": "Automotriz"
+  },
+  {
+    "href":"#Cocina",
+    "icon":"appliances",
+    "title": "Cocina"
+  },
+  {
+    "href":"#Deportes",
+    "icon":"sport",
+    "title": "Deportes"
+  },
+  {
+    "href":"#Ferreteria",
+    "icon":"hardware",
+    "title": "Ferreteria"
+  },
+  {
+    "href":"#Mascotas",
+    "icon":"pet",
+    "title": "Mascotas"
+  },
+  {
+    "href":"#Musica",
+    "icon":"music",
+    "title": "Musica"
+  },
+  {
+    "href":"#Salud",
+    "icon":"health",
+    "title": "Salud"
+  },
+  {
+    "href":"#Libros",
+    "icon":"books",
+    "title": "Libros"
+  },
+  {
+    "href":"#Maquinaria",
+    "icon":"industrial",
+    "title": "Maquinaria"
+  }
+]
